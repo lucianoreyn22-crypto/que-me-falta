@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e9e5b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="https://images.unsplash.com/photo-1542838132-92c53300491e?w=512&h=512&fit=crop&q=80">
+<title>¿Qué me falta?</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#fdf6e9;margin:0;padding:16px;color:#1d2b36}
+.card{background:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px #1d2b3614}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:16px;box-shadow:0 10px 30px #1d2b3626}
+.hero img{width:100%;height:300px;object-fit:cover;display:block}
+.hero .texto{position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;background:linear-gradient(transparent,#1d2b36dd);color:#fff}
+.hero h1{font-size:40px;margin:0;line-height:1.05}
+.eslogan{color:#ffd54f;font-style:italic;font-weight:bold;font-size:20px;margin:6px 0 0}
+#resumen{margin:8px 0 0;font-size:17px}
+.menu{width:100%;padding:20px;font-size:23px;font-weight:bold;border:0;border-radius:20px;background:#fff;color:#1d2b36;margin:8px 0;text-align:left;box-shadow:0 4px 16px #1d2b3612;display:flex;justify-content:space-between;align-items:center}
+.menu small{display:block;font-size:16px;font-weight:normal;color:#5a6b5f;margin-top:4px}
+.menu.verde{background:#2e9e5b;color:#fff}
+.menu.verde small{color:#dff5e6}
+.badge{background:#ff9800;color:#fff;border-radius:999px;min-width:36px;height:36px;display:grid;place-items:center;font-size:19px;padding:0 10px}
+h1{font-size:29px;margin:0 0 8px}
+.volver{border:0;background:#fff;border-radius:999px;padding:11px 17px;font-size:17px;margin-bottom:14px;box-shadow:0 3px 12px #1d2b3614}
+.chip{border:2px solid #bfe3cc;background:#eaf7ee;border-radius:999px;padding:13px 19px;font-size:20px;margin:5px;cursor:pointer}
+.chip.activo{background:#2e9e5b;color:#fff;border-color:#2e9e5b;font-weight:bold}
+.chip.borrar{background:#ffe3e3;border-color:#ffb3b3}
+input[type=text],input[type=date],input[type=search]{width:100%;padding:15px;font-size:18px;border:1px solid #ccc;border-radius:14px;margin:10px 0}
+.buscador{position:relative}
+.buscador span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px}
+.buscador input{padding-left:46px;border:2px solid #bfe3cc;background:#f4fbf6}
+.agregar{width:100%;padding:16px;font-size:20px;border:0;border-radius:16px;background:#35a862;color:#fff;font-weight:bold}
+.secundario{width:100%;padding:14px;font-size:18px;border:2px solid #ffb3b3;border-radius:16px;background:#fff;color:#c62828;margin-top:10px;font-weight:bold}
+.whatsapp{width:100%;padding:16px;font-size:20px;font-weight:bold;border:0;border-radius:16px;background:#25d366;color:#fff;margin-top:12px}
+.compra{width:100%;padding:19px;font-size:22px;font-weight:bold;border:0;border-radius:18px;background:#ff9800;color:#fff;margin-bottom:14px;box-shadow:0 8px 20px #ff980055}
+.compra.terminar{background:#1d2b36;box-shadow:none}
+li{font-size:21px;margin:14px 0;list-style:none}
+ul{padding:0}
+.sacar{float:right;border:0;background:#ffe3e3;border-radius:8px;padding:5px 10px;font-size:17px}
+.tachado{text-decoration:line-through;color:#999}
+.total{position:sticky;top:10px;background:#1d2b36;color:#fff;border-radius:18px;padding:16px;font-size:25px;font-weight:bold;text-align:center;margin-bottom:14px;z-index:5}
+.total small{display:block;font-size:16px;font-weight:normal;margin-top:4px}
+.item{background:#fff8ec;border-radius:16px;padding:14px}
+.fila{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:18px}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:38px;height:38px;border:0;border-radius:10px;background:#eaf7ee;font-size:22px;font-weight:bold}
+.cant input{width:52px;padding:9px;font-size:19px;text-align:center;border:2px solid #bfe3cc;border-radius:10px}
+.precio{width:105px;padding:10px;font-size:19px;border:2px solid #ffcc80;border-radius:10px}
+.subtotal{margin-left:auto;font-weight:bold;color:#2e7d4f}
+.motivo{display:inline-block;background:#fff3e0;color:#e65100;border-radius:999px;padding:4px 12px;font-size:16px;font-weight:bold;margin-top:6px}
+.pasar{border:0;background:#2e9e5b;color:#fff;border-radius:12px;padding:10px 14px;font-size:17px;font-weight:bold;margin-top:10px}
+.alerta{background:#fff3e0;border:2px solid #ff9800;border-radius:20px;padding:18px;font-size:19px;margin-bottom:16px}
+#aviso{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(90px);background:#1d2b36;color:#fff;padding:14px 20px;border-radius:999px;font-size:18px;transition:.3s;white-space:nowrap;z-index:20}
+#aviso.mostrar{transform:translateX(-50%) translateY(0)}
+.pantalla{display:none}
+.pantalla.activa{display:block}
+#modal{position:fixed;inset:0;background:#1d2b36aa;display:none;place-items:center;padding:20px;z-index:30}
+#modal.abierto{display:grid}
+.modalcard{background:#fff;border-radius:26px;padding:24px;width:100%;max-width:420px;text-align:center}
+.modalcard h2{font-size:26px;margin:0 0 8px}
+.modalcard button{width:100%;padding:17px;font-size:20px;font-weight:bold;border:0;border-radius:16px;margin:7px 0;background:#eaf7ee;color:#1d2b36}
+.modalcard .cancelar{background:#eee;font-size:17px}
+</style>
+</head>
+<body>
+
+<div id="p-inicio" class="pantalla activa">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80" alt="Mercadería fresca">
+    <div class="texto">
+      <h1>¿Qué me falta?</h1>
+      <p class="eslogan">La app de los colgados 😅</p>
+      <p id="resumen"></p>
+    </div>
+  </div>
+  <div id="alertaInicio"></div>
+  <button class="menu verde" onclick="ir('mercaderia')"><span>🛍️ Mercadería<small>Tocá lo que te falta</small></span></button>
+  <button class="menu" onclick="ir('checklist')"><span>✅ Check list<small id="m-checklist"></small></span></button>
+  <button class="menu" onclick="ir('pendientes')"><span>📌 Pendientes<small id="m-pendientes"></small></span><span class="badge" id="badgePendientes"></span></button>
+  <button class="menu" onclick="ir('recordatorio')"><span>⏰ Recordatorio<small id="m-recordatorio"></small></span></button>
+  <button class="menu" onclick="ir('avisos')"><span>📣 Avisos<small id="m-avisos"></small></span></button>
+</div>
+
+<div id="p-mercaderia" class="pantalla">
+  <button class="volver" onclick="ir('inicio')">⬅ Inicio</button>
+  <div class="card">
+    <h1>🛍️ Mercadería</h1>
+    <div id="productos"></div>
+    <input type="text" id="nuevo" placeholder="Agregar producto nuevo">
+    <button class="agregar" onclick="agregarProducto()">Agregar producto</button>
+    <button class="secundario" id="btnQuitar" onclick="alternarQuitar()">🗑 Quitar productos</button>
+  </div>
+</div>
+
+<div id="p-checklist" class="pantalla">
+  <button class="volver" onclick="ir('inicio')">⬅ Inicio</button>
+  <button id="btnCompra" class="compra" onclick="alternarCompra()"></button>
+  <div id="total" class="total"></div>
+  <div class="card">
+    <h1>✅ Check list</h1>
+    <div class="buscador"><span>🔍</span>
+      <input type="search" id="buscar" placeholder="Buscar y marcar..." oninput="dibujar()">
+    </div>
+    <p id="vacio" style="font-size:19px">Todavía no tildaste nada en Mercadería.</p>
+    <ul id="lista"></ul>
+    <button class="whatsapp" onclick="mandarWhatsApp()">📲 Mandar por WhatsApp</button>
+  </div>
+</div>
+
+<div id="p-pendientes" class="pantalla">
+  <button class="volver" onclick="ir('inicio')">⬅ Inicio</button>
+  <div class="card">
+    <h1>📌 Pendientes</h1>
+    <p id="pendVacio" style="font-size:19px">No te quedó nada pendiente 🎉</p>
+    <ul id="listaPendientes"></ul>
+  </div>
+</div>
+
+<div id="p-recordatorio" class="pantalla">
+  <button class="volver" onclick="ir('inicio')">⬅ Inicio</button>
+  <div class="card">
+    <h1>⏰ Recordatorio</h1>
+    <input type="text" id="recTexto" placeholder="¿Qué tenés que recordar?">
+    <input type="date" id="recFecha">
+    <button class="agregar" onclick="agregarRecordatorio()">Agregar recordatorio</button>
+    <ul id="listaRecordatorios"></ul>
+  </div>
+</div>
+
+<div id="p-avisos" class="pantalla">
+  <button class="volver" onclick="ir('inicio')">⬅ Inicio</button>
+  <div class="card">
+    <h1>📣 Avisos</h1>
+    <p style="font-size:19px">Si te quedan pendientes de la compra, te aviso a las <b>10, 15 y 19 hs</b>.</p>
+    <div id="estadoAvisos"></div>
+    <button class="agregar" onclick="pedirPermiso()">Activar notificaciones</button>
+  </div>
+</div>
+
+<div id="modal">
+  <div class="modalcard">
+    <h2 id="modalTitulo"></h2>
+    <p style="font-size:18px">¿Por qué no lo tildaste?</p>
+    <button onclick="responderMotivo('No había')">🚫 No había</button>
+    <button onclick="responderMotivo('Lo compro en otro lado')">🏪 Lo compro en otro lado</button>
+    <button onclick="responderMotivo('Estaba caro')">💸 Estaba caro</button>
+    <button class="cancelar" onclick="cancelarTerminar()">Cancelar</button>
+  </div>
+</div>
+
+<div id="aviso"></div>
+
+<script>
+let productos=JSON.parse(localStorage.getItem('productos')||'["Yerba","Leche","Huevos","Fideos","Arroz","Aceite","Papel higiénico","Detergente","Lavandina","Pan"]');
+let lista=JSON.parse(localStorage.getItem('lista')||'[]').map(x=>typeof x==='string'
+ ?{nombre:x,precio:'',cantidad:1,comprado:false}
+ :{nombre:x.nombre,precio:x.precio||'',cantidad:x.cantidad||1,comprado:!!x.comprado});
+let pendientes=JSON.parse(localStorage.getItem('pendientes')||'[]');
+let recordatorios=JSON.parse(localStorage.getItem('recordatorios')||'[]');
+let compraActiva=localStorage.getItem('compraActiva')==='1';
+let modoQuitar=false, colaPendientes=[], timer;
+
+function aviso(t){let a=document.getElementById('aviso');a.textContent=t;a.classList.add('mostrar');clearTimeout(timer);timer=setTimeout(()=>a.classList.remove('mostrar'),1800);if(navigator.vibrate)navigator.vibrate(60)}
+function guardar(){
+ localStorage.setItem('productos',JSON.stringify(productos));
+ localStorage.setItem('lista',JSON.stringify(lista));
+ localStorage.setItem('pendientes',JSON.stringify(pendientes));
+ localStorage.setItem('recordatorios',JSON.stringify(recordatorios));
+ localStorage.setItem('compraActiva',compraActiva?'1':'0');
+}
+function ir(p){document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));document.getElementById('p-'+p).classList.add('activa');window.scrollTo(0,0);dibujar()}
+function plata(n){return '$'+n.toLocaleString('es-AR',{maximumFractionDigits:2})}
+function subtotal(x){return (parseFloat(x.precio)||0)*(parseFloat(x.cantidad)||0)}
+function total(){return lista.reduce((s,x)=>s+subtotal(x),0)}
+function sinAcentos(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+
+function dibujar(){
+ productos.sort((a,b)=>a.localeCompare(b,'es'));
+ document.getElementById('productos').innerHTML=productos.map(p=>{
+  let en=lista.some(x=>x.nombre===p);
+  return `<button class="chip ${modoQuitar?'borrar':en?'activo':''}" onclick="tocarProducto('${p.replace(/'/g,"\\'")}')">${p} ${modoQuitar?'🗑':en?'✓':'+'}</button>`;
+ }).join('');
+ document.getElementById('btnQuitar').textContent=modoQuitar?'✅ Listo, no quitar más':'🗑 Quitar productos';
+
+ let q=sinAcentos(document.getElementById('buscar').value.trim());
+ let visibles=lista.map((x,i)=>({x,i})).filter(o=>sinAcentos(o.x.nombre).includes(q));
+ document.getElementById('vacio').style.display=lista.length?'none':'block';
+ document.getElementById('lista').innerHTML=visibles.map(({x,i})=>`
+  <li class="item">
+   <button class="sacar" onclick="sacar(${i})">✕</button>
+   <label class="${x.comprado?'tachado':''}">
+    <input type="checkbox" ${x.comprado?'checked':''} onchange="marcar(${i},this.checked)" style="width:25px;height:25px;vertical-align:middle"> ${x.nombre}
+   </label>
+   <div class="fila">
+    <div class="cant">
+     <button onclick="cambiarCantidad(${i},-1)">−</button>
+     <input type="number" inputmode="decimal" value="${x.cantidad}" onchange="ponerCantidad(${i},this.value)">
+     <button onclick="cambiarCantidad(${i},1)">+</button>
+    </div>
+    <span>x $</span>
+    <input class="precio" type="number" inputmode="decimal" placeholder="Precio" value="${x.precio}" onchange="ponerPrecio(${i},this.value)">
+    <span class="subtotal">${subtotal(x)?plata(subtotal(x)):''}</span>
+   </div>
+  </li>`).join('');
+
+ let faltan=lista.filter(x=>!x.comprado).length;
+ document.getElementById('total').innerHTML=`💰 Total: ${plata(total())}<small>Te faltan ${faltan} de ${lista.length} cosas</small>`;
+ let b=document.getElementById('btnCompra');
+ b.textContent=compraActiva?'✅ Terminar compra':'🛒 Iniciar compra';
+ b.className='compra'+(compraActiva?' terminar':'');
+
+ document.getElementById('pendVacio').style.display=pendientes.length?'none':'block';
+ document.getElementById('listaPendientes').innerHTML=pendientes.map((x,i)=>`
+  <li class="item">
+   <button class="sacar" onclick="borrarPendiente(${i})">✕</button>
+   ${x.nombre} x${x.cantidad}<br>
+   <span class="motivo">${x.motivo}</span><br>
+   <button class="pasar" onclick="pasarAChecklist(${i})">✅ Pasarlo al check list</button>
+  </li>`).join('');
+
+ document.getElementById('listaRecordatorios').innerHTML=recordatorios.map((x,i)=>`
+  <li>${x.texto}${x.fecha?' <small>('+x.fecha.split('-').reverse().join('/')+')</small>':''}
+  <button class="sacar" onclick="borrarRecordatorio(${i})">✕</button></li>`).join('');
+
+ document.getElementById('resumen').textContent=lista.length?`Tenés ${lista.length} ${lista.length===1?'cosa':'cosas'} en el check list 🛍️`:'Todo tranqui, no te falta nada 😎';
+ document.getElementById('m-checklist').textContent=lista.length?lista.length+' en la lista · '+plata(total()):'Lista vacía';
+ document.getElementById('m-pendientes').textContent=pendientes.length?pendientes.map(x=>x.nombre).join(', '):'Nada pendiente';
+ document.getElementById('badgePendientes').textContent=pendientes.length;
+ document.getElementById('badgePendientes').style.display=pendientes.length?'grid':'none';
+ document.getElementById('m-recordatorio').textContent=recordatorios.length+' pendientes';
+ document.getElementById('m-avisos').textContent=pendientes.length?'Te quedaron '+pendientes.length+' pendientes':'Sin pendientes';
+ document.getElementById('alertaInicio').innerHTML=pendientes.length
+  ?`<div class="alerta">⚠️ Te quedaron <b>${pendientes.length} pendientes</b>: ${pendientes.map(x=>x.nombre).join(', ')}</div>`:'';
+ document.getElementById('estadoAvisos').innerHTML=pendientes.length
+  ?`<div class="alerta">⚠️ Ahora mismo tenés pendientes: ${pendientes.map(x=>x.nombre+' ('+x.motivo+')').join(', ')}</div>`
+  :'<p style="font-size:19px">No hay pendientes, no te molesto 🎉</p>';
+ guardar();
+}
+function tocarProducto(p){
+ if(modoQuitar){
+  if(!confirm('¿Quitar '+p+' de tus productos?'))return;
+  productos=productos.filter(x=>x!==p);
+  lista=lista.filter(x=>x.nombre!==p);
+  aviso('🗑 '+p+' quitado');
+ }else if(lista.some(x=>x.nombre===p)){
+  lista=lista.filter(x=>x.nombre!==p);aviso('✕ '+p+' sacado');
+ }else{
+  lista.push({nombre:p,precio:'',cantidad:1,comprado:false});aviso('✓ '+p+' al check list');
+ }
+ dibujar();
+}
+function alternarQuitar(){modoQuitar=!modoQuitar;dibujar()}
+function agregarProducto(){
+ let inp=document.getElementById('nuevo'),p=inp.value.trim();if(!p)return;
+ p=p[0].toUpperCase()+p.slice(1);
+ if(!productos.includes(p))productos.push(p);
+ if(!lista.some(x=>x.nombre===p))lista.push({nombre:p,precio:'',cantidad:1,comprado:false});
+ inp.value='';dibujar();aviso('✓ '+p+' agregado');
+}
+function sacar(i){lista.splice(i,1);dibujar()}
+function marcar(i,v){lista[i].comprado=v;dibujar()}
+function cambiarCantidad(i,d){lista[i].cantidad=Math.max(1,(parseFloat(lista[i].cantidad)||1)+d);dibujar()}
+function ponerCantidad(i,v){lista[i].cantidad=parseFloat(v)>0?parseFloat(v):1;dibujar()}
+function ponerPrecio(i,v){lista[i].precio=v;if(v)lista[i].comprado=true;dibujar()}
+
+function alternarCompra(){
+ if(!compraActiva){
+  if(pendientes.length){
+   let nombres=pendientes.map(x=>x.nombre+' ('+x.motivo+')').join(', ');
+   if(confirm('⚠️ Tenés '+pendientes.length+' pendientes: '+nombres+'\n\n¿Los agrego a esta compra?')){
+    pendientes.forEach(x=>{
+     if(!lista.some(y=>y.nombre===x.nombre))
+      lista.push({nombre:x.nombre,precio:'',cantidad:x.cantidad||1,comprado:false});
+    });
+    pendientes=[];
+   }
+  }
+  compraActiva=true;aviso('🛒 ¡A comprar!');
+  dibujar();
+ }else{
+  colaPendientes=lista.filter(x=>!x.comprado);
+  if(!colaPendientes.length){
+   if(confirm('Compraste todo 🎉 Total '+plata(total())+'. ¿Limpiamos el check list?'))lista=[];
+   compraActiva=false;dibujar();
+  }else{
+   mostrarPregunta();
+  }
+ }
+}
+function mostrarPregunta(){
+ document.getElementById('modalTitulo').textContent='¿Y '+colaPendientes[0].nombre+'?';
+ document.getElementById('modal').classList.add('abierto');
+}
+function responderMotivo(motivo){
+ let x=colaPendientes.shift();
+ pendientes.push({nombre:x.nombre,cantidad:x.cantidad,motivo:motivo});
+ if(colaPendientes.length){mostrarPregunta();return}
+ document.getElementById('modal').classList.remove('abierto');
+ lista=[];compraActiva=false;dibujar();
+ aviso('📌 Pendientes guardados');
+ ir('pendientes');
+}
+function cancelarTerminar(){
+ colaPendientes=[];
+ document.getElementById('modal').classList.remove('abierto');
+}
+function pasarAChecklist(i){
+ let x=pendientes.splice(i,1)[0];
+ if(!lista.some(y=>y.nombre===x.nombre))
+  lista.push({nombre:x.nombre,precio:'',cantidad:x.cantidad||1,comprado:false});
+ dibujar();aviso('✓ '+x.nombre+' al check list');
+}
+function borrarPendiente(i){pendientes.splice(i,1);dibujar()}
+function agregarRecordatorio(){
+ let inp=document.getElementById('recTexto'),t=inp.value.trim();if(!t)return;
+ recordatorios.push({texto:t,fecha:document.getElementById('recFecha').value});
+ inp.value='';dibujar();aviso('✓ Recordatorio agregado');
+}
+function borrarRecordatorio(i){recordatorios.splice(i,1);dibujar()}
+function mandarWhatsApp(){
+ if(!lista.length){aviso('Primero tildá algo en Mercadería');return}
+ let texto='🛍️ *Check list*\n\n'+lista.map(x=>'• '+x.nombre+' x'+x.cantidad+(x.precio?' - '+plata(subtotal(x)):'')).join('\n');
+ if(total())texto+='\n\n💰 *Total: '+plata(total())+'*';
+ window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
+}
+function pedirPermiso(){
+ if(!('Notification' in window)){aviso('Este navegador no permite notificaciones');return}
+ Notification.requestPermission().then(p=>aviso(p==='granted'?'🔔 Notificaciones activadas':'Notificaciones no activadas'));
+}
+function revisarAvisos(){
+ if(!pendientes.length)return;
+ let ahora=new Date(),hora=ahora.getHours();
+ if(![10,15,19].includes(hora))return;
+ let clave='aviso-'+ahora.toDateString()+'-'+hora;
+ if(localStorage.getItem(clave))return;
+ localStorage.setItem(clave,'1');
+ let texto='Te quedaron pendientes: '+pendientes.map(x=>x.nombre).join(', ');
+ aviso('⚠️ '+texto);
+ if('Notification' in window&&Notification.permission==='granted')
+  new Notification('¿Qué me falta? 😅',{body:texto});
+}
+dibujar();
+revisarAvisos();
+setInterval(revisarAvisos,60000);
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
