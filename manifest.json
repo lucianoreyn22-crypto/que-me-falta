@@ -1,0 +1,21 @@
+{
+  "name": "¿Qué me falta?",
+  "short_name": "¿Qué me falta?",
+  "description": "La app de los colgados",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fdf6e9",
+  "theme_color": "#2e9e5b",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=192&h=192&fit=crop&q=80",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=512&h=512&fit=crop&q=80",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
